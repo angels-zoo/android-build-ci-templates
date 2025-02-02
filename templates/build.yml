@@ -1,7 +1,7 @@
 include: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@~latest
 
 spec:
-  input:
+  inputs:
     gradle-script:
     stage:
 
