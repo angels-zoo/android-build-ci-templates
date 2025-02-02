@@ -1,4 +1,4 @@
-include: $CI_SERVER_FQDN/androiders/android-build-ci-template/pre-android-build@~latest
+include: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-android-build@~latest
 
 spec:
   input:
