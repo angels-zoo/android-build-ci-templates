@@ -6,17 +6,17 @@ put google services:
     - touch $CI_PROJECT_DIR/zaya/google-services.json
   stage: .pre
   script:
-    - echo $GOOGLE_SERVICES_JSON | base64 -di > zaya/google-services.json
+    - echo $GOOGLE_SERVICES_JSON | base64 -di > $CI_PROJECT_DIR/zaya/google-services.json
   artifacts:
     paths:
       - $CI_PROJECT_DIR/zaya/google-services.json
 
 decode keystore:
   before_script:
-    - mkdir zaya/keystore
+    - mkdir $CI_PROJECT_DIR/zaya/keystore
   stage: .pre
   script:
-    - echo $ENCODED_STRING | base64 -di > zaya/keystore/sangel_key.jks
+    - echo $ENCODED_STRING | base64 -di > $CI_PROJECT_DIR/zaya/keystore/sangel_key.jks
   artifacts:
     paths:
       - $CI_PROJECT_DIR/zaya/keystore/sangel_key.jks
