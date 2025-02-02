@@ -22,6 +22,8 @@ variables:
 build:
   image: eclipse-temurin:17-jdk-jammy
   stage: $[[ inputs.stage ]]
+  tags:
+    - builderka
   before_script:
     - apt-get --quiet update --yes
     - apt-get --quiet install --yes wget unzip
