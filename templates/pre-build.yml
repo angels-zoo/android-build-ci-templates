@@ -20,3 +20,4 @@ decode keystore:
   artifacts:
     paths:
       - $CI_PROJECT_DIR/zaya/keystore/sangel_key.jks
+    access: none
