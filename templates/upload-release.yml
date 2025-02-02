@@ -1,12 +1,13 @@
-default:
-  image: alpine/curl:$APLINE_VERSION
-  before_script:
-
 variables:
   GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-release.apk&overwrite=true
   TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${TELEGRAM_API_TOKEN}/sendMessage
   PYTHON_VERSION: 3.9-slim
-  ALPINE_VERSION: 8.1.2
+  ALPINE_VERSION: 8.11.1
+
+default:
+  image: alpine/curl:$APLINE_VERSION
+  before_script:
+
 
 get upload json:
   stage: deploy

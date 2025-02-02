@@ -1,5 +1,5 @@
 default:
-  image: alpine/curl:8.1.2
+  image: alpine/curl:8.11.1
 
 put google services:
   before_script:
