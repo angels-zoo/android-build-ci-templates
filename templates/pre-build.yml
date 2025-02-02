@@ -3,13 +3,13 @@ default:
 
 put google services:
   before_script:
-    - touch $CI_PROJECT_PATH/zaya/google-services.json
+    - touch $CI_PROJECT_DIR/zaya/google-services.json
   stage: .pre
   script:
     - echo $GOOGLE_SERVICES_JSON | base64 -di > zaya/google-services.json
   artifacts:
     paths:
-      - $CI_PROJECT_PATH/zaya/google-services.json
+      - $CI_PROJECT_DIR/zaya/google-services.json
 
 decode keystore:
   before_script:
@@ -19,4 +19,4 @@ decode keystore:
     - echo $ENCODED_STRING | base64 -di > zaya/keystore/sangel_key.jks
   artifacts:
     paths:
-      - $CI_PROJECT_PATH/zaya/keystore/sangel_key.jks
+      - $CI_PROJECT_DIR/zaya/keystore/sangel_key.jks

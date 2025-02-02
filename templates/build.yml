@@ -19,8 +19,10 @@ variables:
   ANDROID_SDK_TOOLS: "11076708"
   BUILT_APK_ARTIFACT_NAME: zaya.apk
 
-
-before_script:
+build:
+  image: eclipse-temurin:17-jdk-jammy
+  stage: $[[ inputs.stage ]]
+  before_script:
     - apt-get --quiet update --yes
     - apt-get --quiet install --yes wget unzip
     - export ANDROID_HOME="${PWD}/android-sdk-root"
@@ -35,14 +37,10 @@ before_script:
     - sdkmanager "platform-tools"
     - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
     - chmod +x ./gradlew
-
-build:
-  image: eclipse-temurin:17-jdk-jammy
-  stage: $[[ inputs.stage ]]
   script:
-    - ./gradlew $[[ inputs.gradle-script ]]
+    - $CI_PROJECT_DIR/gradlew $[[ inputs.gradle-script ]]
   artifacts:
     name: $BUILT_APK_ARTIFACT_NAME
     paths:
-      - $CI_PROJECT_PATH/zaya/build/outputs/zaya-release.apk
+      - $CI_PROJECT_DIR/zaya/build/outputs/zaya-release.apk
     
