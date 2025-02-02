@@ -4,13 +4,9 @@ variables:
   PYTHON_VERSION: 3.9-slim
   ALPINE_VERSION: 8.11.1
 
-default:
-  image: alpine/curl:$APLINE_VERSION
-  before_script:
-
-
 get upload json:
   stage: deploy
+  image: alpine/curl:$ALPINE_VERSION
   script:
     - |
       echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL") >> upload.env
@@ -57,6 +53,7 @@ upload apk:
     - curl -X $method -T "zaya-release.apk" "$url" 
   
 send url to chat:
+  image: alpine/curl:$ALPINE_VERSION
   needs:
     - upload apk
   stage: deploy
