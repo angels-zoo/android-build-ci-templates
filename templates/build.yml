@@ -1,9 +1,11 @@
-include: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@~latest
-
 spec:
   inputs:
     gradle-script:
     stage:
+---
+
+include: 
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@~latest
 
 variables:
   ANDROID_COMPILE_SDK: "34"
