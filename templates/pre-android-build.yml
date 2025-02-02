@@ -1,0 +1,22 @@
+default:
+  image: alpine/curl:8.1.2
+
+put google services:
+  before_script:
+    - touch $CI_PROJECT_PATH/zaya/google-services.json
+  stage: .pre
+  script:
+    - echo $GOOGLE_SERVICES_JSON | base64 -di > zaya/google-services.json
+  artifacts:
+    paths:
+      - $CI_PROJECT_PATH/zaya/google-services.json
+
+decode keystore:
+  before_script:
+    - mkdir zaya/keystore
+  stage: .pre
+  script:
+    - echo $ENCODED_STRING | base64 -di > zaya/keystore/sangel_key.jks
+  artifacts:
+    paths:
+      - $CI_PROJECT_PATH/zaya/keystore/sangel_key.jks

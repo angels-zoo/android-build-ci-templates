@@ -1,0 +1,63 @@
+default:
+  image: alpine/curl:$APLINE_VERSION
+
+variables:
+  GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-release.apk&overwrite=true
+  TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${TELEGRAM_API_TOKEN}/sendMessage
+  PYTHON_VERSION: 3.9-slim
+  ALPINE_VERSION: 8.1.2
+
+get upload json:
+  stage: deploy
+  script:
+    - |
+      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL") >> upload.env
+  artifacts:
+    reports:
+      dotenv:
+        upload.env
+
+
+get upload url:
+  stage: deploy
+  needs:
+    - get upload json
+  image: python3:$PYTHON_VERSION
+  before_script:
+    - exit()
+  script:
+    - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> upload.env
+  artifacts:
+    reports:
+      dotenv:
+        upload.env
+
+get upload method:
+  stage: deploy
+  needs:
+    - get upload json
+  image: python3:$PYTHON_VERSION
+  before_script:
+    - exit()
+  script:
+    - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> upload.env
+  artifacts:
+    reports:
+      dotenv:
+        upload.env
+
+upload apk:
+  stage: deploy
+  needs:
+    - get upload method
+    - get upload url
+  script:
+    - curl -X $method -T "zaya-release.apk" "$url" 
+  
+send url to chat:
+  needs:
+    - upload apk
+  stage: deploy
+  script:
+    - |
+      curl -X POST -H 'Content-Type: application/json' -d '{"chat_id": "-1002428494420", "text": "Собралась новая версия заи\n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw " }' $TELEGRAM_SEND_MESSAGE_URL

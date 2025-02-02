@@ -1,0 +1,46 @@
+include: $CI_SERVER_FQDN/androiders/android-build-ci-template/pre-android-build@~latest
+
+spec:
+  input:
+    gradle-script:
+    stage:
+
+variables:
+  ANDROID_COMPILE_SDK: "34"
+  ANDROID_BUILD_TOOLS: "34.0.0"
+
+  # It's what version of the command line tools we're going to download from the official site.
+  # Official Site-> https://developer.android.com/studio/index.html
+  # There, look down below at the cli tools only, sdk tools package is of format:
+  #        commandlinetools-os_type-ANDROID_SDK_TOOLS_latest.zip
+  # when the script was last modified for latest compileSdkVersion, it was which is written down below
+  ANDROID_SDK_TOOLS: "11076708"
+  BUILT_APK_ARTIFACT_NAME: zaya.apk
+
+
+before_script:
+    - apt-get --quiet update --yes
+    - apt-get --quiet install --yes wget unzip
+    - export ANDROID_HOME="${PWD}/android-sdk-root"
+    - install -d $ANDROID_HOME
+    - wget --no-verbose --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
+    - unzip -q -d "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/cmdline-tools.zip"
+    - mv -T "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/tools"
+    - export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/cmdline-tools/tools/bin
+    - sdkmanager --version
+    - yes | sdkmanager --licenses > /dev/null || true
+    - sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}"
+    - sdkmanager "platform-tools"
+    - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
+    - chmod +x ./gradlew
+
+build:
+  image: eclipse-temurin:17-jdk-jammy
+  stage: $[[ inputs.stage ]]
+  script:
+    - ./gradlew $[[ inputs.gradle-script ]]
+  artifacts:
+    name: $BUILT_APK_ARTIFACT_NAME
+    paths:
+      - $CI_PROJECT_PATH/zaya/build/outputs/zaya-release.apk
+    
