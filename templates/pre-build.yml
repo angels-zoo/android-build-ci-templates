@@ -1,6 +1,3 @@
-default:
-  image: alpine/curl:8.11.1
-
 put google services:
   before_script:
     - touch $CI_PROJECT_DIR/zaya/google-services.json
