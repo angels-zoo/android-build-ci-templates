@@ -1,6 +1,7 @@
 spec:
   inputs:
     gradle-script:
+    apk-path:
     stage:
 ---
 
@@ -42,5 +43,5 @@ build:
     - $CI_PROJECT_DIR/gradlew $[[ inputs.gradle-script ]]
   artifacts:
     paths:
-      - $CI_PROJECT_DIR/zaya/build/outputs/zaya-release.apk
+      - $[[ inputs.apk-path ]]
     
