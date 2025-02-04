@@ -9,7 +9,7 @@ get upload json:
   image: alpine/curl:$ALPINE_VERSION
   script:
     - |
-      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL") >> upload.env
+      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL") >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv:
@@ -24,7 +24,7 @@ get upload url:
   before_script:
     - exit()
   script:
-    - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> upload.env
+    - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv:
@@ -38,7 +38,7 @@ get upload method:
   before_script:
     - exit()
   script:
-    - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> upload.env
+    - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv:
@@ -50,7 +50,7 @@ upload apk:
     - get upload method
     - get upload url
   script:
-    - curl -X $method -T "zaya-release.apk" "$url" 
+    - curl -X $method -T "$CI_PROJECT_DIR/zaya/build/outputs/apk/release/zaya-release.apk" "$url" 
   
 send url to chat:
   image: alpine/curl:$ALPINE_VERSION
