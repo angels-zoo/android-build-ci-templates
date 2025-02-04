@@ -1,8 +1,16 @@
+spec:
+  inputs:
+    apk-path:
+---
+
 variables:
   GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-release.apk&overwrite=true
   TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${TELEGRAM_API_TOKEN}/sendMessage
   PYTHON_VERSION: 3.9-slim
   ALPINE_VERSION: 8.11.1
+
+before_script:
+  - touch $CI_PROJECT_DIR/upload.env
 
 get upload json:
   stage: deploy
@@ -50,7 +58,7 @@ upload apk:
     - get upload method
     - get upload url
   script:
-    - curl -X $method -T "$CI_PROJECT_DIR/zaya/build/outputs/apk/release/zaya-release.apk" "$url" 
+    - curl -X $method -T $[[ inputs.apk-path ]] "$url" 
   
 send url to chat:
   image: alpine/curl:$ALPINE_VERSION
