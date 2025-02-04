@@ -8,6 +8,9 @@ include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@~latest
 
 variables:
+  ANDROID_COMPILE_SDK: "34"
+  ANDROID_BUILD_TOOLS: "34.0.0"
+
   # It's what version of the command line tools we're going to download from the official site.
   # Official Site-> https://developer.android.com/studio/index.html
   # There, look down below at the cli tools only, sdk tools package is of format:
@@ -18,7 +21,7 @@ variables:
 build:
   image: eclipse-temurin:17-jdk-jammy
   stage: $[[ inputs.stage ]]
-  tags:
+  tags: 
     - builderka
   before_script:
     - apt-get --quiet update --yes
@@ -38,7 +41,6 @@ build:
   script:
     - $CI_PROJECT_DIR/gradlew $[[ inputs.gradle-script ]]
   artifacts:
-    name: $BUILT_APK_ARTIFACT_NAME
     paths:
-      - $CI_PROJECT_DIR/zaya/build/outputs/release/zaya-release.apk
+      - $CI_PROJECT_DIR/zaya/build/outputs/zaya-release.apk
     
