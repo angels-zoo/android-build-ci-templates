@@ -28,7 +28,7 @@ get upload url:
   stage: deploy
   needs:
     - get upload json
-  image: python3:$PYTHON_VERSION
+  image: python:$PYTHON_VERSION
   before_script:
     - exit()
   script:
@@ -42,7 +42,7 @@ get upload method:
   stage: deploy
   needs:
     - get upload json
-  image: python3:$PYTHON_VERSION
+  image: python:$PYTHON_VERSION
   before_script:
     - exit()
   script:
