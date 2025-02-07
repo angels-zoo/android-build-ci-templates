@@ -44,4 +44,8 @@ build:
   artifacts:
     paths:
       - $[[ inputs.apk-path ]]
-    
+  cache:
+    key: gradle-build-cache
+    paths:
+       - $CI_PROJECT_DIR/.gradle/wrapper
+       - $CI_PROJECT_DIR/.gradle/caches
