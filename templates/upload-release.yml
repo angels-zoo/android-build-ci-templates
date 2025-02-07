@@ -31,6 +31,7 @@ get upload url:
   image: python:$PYTHON_VERSION
   before_script:
     - exit()
+    - touch $CI_PROJECT_DIR/upload.env
   script:
     - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
@@ -45,6 +46,7 @@ get upload method:
   image: python:$PYTHON_VERSION
   before_script:
     - exit()
+    - touch $CI_PROJECT_DIR/upload.env
   script:
     - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
