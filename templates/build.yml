@@ -45,7 +45,7 @@ build:
     paths:
       - $[[ inputs.apk-path ]]
   cache:
-    key: gradle-build-cache
+    key: $CI_COMMIT_REF_NAME
     paths:
        - $CI_PROJECT_DIR/.gradle/wrapper
        - $CI_PROJECT_DIR/.gradle/caches
