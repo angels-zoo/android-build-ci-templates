@@ -9,43 +9,40 @@ variables:
   PYTHON_VERSION: 3.9-alpine
   ALPINE_VERSION: 8.11.1
 
+before_script:
+  - touch $CI_PROJECT_DIR/upload.env
+
 get upload json:
   stage: deploy
   image: alpine/curl:$ALPINE_VERSION
-  before_script:
-    - touch "$CI_PROJECT_DIR/upload.env"
   script:
     - |
-      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL) >> $CI_PROJECT_DIR/upload.env
+      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL") >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
-      dotenv:
-        $CI_PROJECT_DIR/upload.env
-
+      dotenv: upload.env
 
 get upload url:
   stage: deploy
   needs:
     - get upload json
-  image: python:$PYTHON_VERSION
+  image: python3:$PYTHON_VERSION
   script:
-    - import os, json; open(os.getenv('CI_PROJECT_DIR') + '/upload.env', 'w')).write('url=' + json.load(os.getenv('json'))['href'])
+    - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
-      dotenv:
-        $CI_PROJECT_DIR/upload.env
+      dotenv: upload.env
 
 get upload method:
   stage: deploy
   needs:
     - get upload json
-  image: python:$PYTHON_VERSION
+  image: python3:$PYTHON_VERSION
   script:
-    - import os, json; open(os.getenv('CI_PROJECT_DIR') + '/upload.env', 'w')).write('method=' + json.load('json')['method'])
+    - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
-      dotenv:
-        $CI_PROJECT_DIR/upload.env
+      dotenv: upload.env
 
 upload apk:
   stage: deploy
