@@ -44,6 +44,7 @@ build:
   artifacts:
     paths:
       - $[[ inputs.apk-path ]]
+      - $CI_PROJECT_DIR/.gradle/*
   cache:
     key: $CI_COMMIT_BRANCH
     paths:
