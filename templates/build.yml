@@ -40,7 +40,7 @@ build:
     - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
     - chmod +x ./gradlew
   script:
-    - $CI_PROJECT_DIR/gradlew --no-daemon --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]]
+    - $CI_PROJECT_DIR/gradlew -org.gradle.jvmargs=-Xmx1024M -Dfile.encoding=UTF-8 -Dkotlin.daemon.jvm.options="-Xmx1024M "--no-daemon --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]]
   artifacts:
     paths:
       - $[[ inputs.apk-path ]]
