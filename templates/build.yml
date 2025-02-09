@@ -39,14 +39,15 @@ build:
     - sdkmanager "platform-tools"
     - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
     - chmod +x ./gradlew
+    - mkdir ./gradleCaches
   script:
-    - $CI_PROJECT_DIR/gradlew $[[ inputs.gradle-script ]]
+    - $CI_PROJECT_DIR/gradlew --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]]
   artifacts:
     paths:
       - $[[ inputs.apk-path ]]
-      - $CI_PROJECT_DIR/gradle/**/*
+      - ./gradleCaches/
   cache:
     key: $CI_COMMIT_BRANCH
     paths:
-      - $CI_PROJECT_DIR/gradle/wrapper/
-      - $CI_PROJECT_DIR/gradle/caches/
+      - ./gradle/wrapper/
+      - ./gradleCaches/
