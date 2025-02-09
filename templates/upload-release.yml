@@ -48,9 +48,8 @@ get upload method:
 
 upload apk:
   stage: $[[ inputs.stage ]]
-  dependencies: 
-    - build
   needs:
+    - build
     - get upload method
     - get upload url
   script:
