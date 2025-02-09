@@ -39,7 +39,6 @@ build:
     - sdkmanager "platform-tools"
     - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
     - chmod +x ./gradlew
-    - mkdir ./gradleCaches
   script:
     - $CI_PROJECT_DIR/gradlew --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]]
   artifacts:
