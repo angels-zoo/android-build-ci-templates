@@ -17,7 +17,7 @@ get upload json:
   image: alpine/curl:$ALPINE_VERSION
   script:
     - |
-      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL") >> $CI_PROJECT_DIR/upload.env
+      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL) >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv: upload.env
