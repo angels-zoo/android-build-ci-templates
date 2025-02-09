@@ -1,6 +1,8 @@
 spec:
   inputs:
     apk-path:
+    stage: 
+      default: deploy
 ---
 
 variables:
@@ -13,7 +15,7 @@ before_script:
   - touch $CI_PROJECT_DIR/upload.env
 
 get upload json:
-  stage: deploy
+  stage: $[[ inputs.stage ]]
   image: alpine/curl:$ALPINE_VERSION
   script:
     - |
@@ -23,10 +25,10 @@ get upload json:
       dotenv: upload.env
 
 get upload url:
-  stage: deploy
+  stage: $[[ inputs.stage ]]
   needs:
     - get upload json
-  image: python3:$PYTHON_VERSION
+  image: python:$PYTHON_VERSION
   script:
     - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
@@ -34,10 +36,10 @@ get upload url:
       dotenv: upload.env
 
 get upload method:
-  stage: deploy
+  stage: $[[ inputs.stage ]]
   needs:
     - get upload json
-  image: python3:$PYTHON_VERSION
+  image: python:$PYTHON_VERSION
   script:
     - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
@@ -45,7 +47,7 @@ get upload method:
       dotenv: upload.env
 
 upload apk:
-  stage: deploy
+  stage: $[[ inputs.stage ]]
   needs:
     - get upload method
     - get upload url
@@ -56,7 +58,7 @@ send url to chat:
   image: alpine/curl:$ALPINE_VERSION
   needs:
     - upload apk
-  stage: deploy
+  stage: $[[ inputs.stage ]]
   script:
     - |
       curl -X POST -H 'Content-Type: application/json' -d '{"chat_id": "-1002428494420", "text": "Собралась новая версия заи\n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw " }' $TELEGRAM_SEND_MESSAGE_URL
