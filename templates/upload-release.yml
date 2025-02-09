@@ -30,7 +30,7 @@ get upload url:
     - get upload json
   image: python:$PYTHON_VERSION
   script:
-    - echo '$json' | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $json | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv: upload.env
@@ -41,7 +41,7 @@ get upload method:
     - get upload json
   image: python:$PYTHON_VERSION
   script:
-    - echo '$json' | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $json | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv: upload.env
@@ -52,7 +52,7 @@ upload apk:
     - get upload method
     - get upload url
   script:
-    - curl -X $method -T $[[ inputs.apk-path ]] "$url" 
+    - curl -X $method -T $[[ inputs.apk-path ]] $url
   
 send url to chat:
   image: alpine/curl:$ALPINE_VERSION
