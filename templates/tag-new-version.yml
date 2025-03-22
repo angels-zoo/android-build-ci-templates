@@ -1,9 +1,10 @@
 spec:
   inputs:
     stage:
+      default: .pre
 ---
 
-tag-version:
+tag-new-version:
   stage: $[[ inputs.stage ]]
   script:
     - git remote add gitlab_https_origin https://oauth2:${GIT_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}
