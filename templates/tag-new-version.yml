@@ -1,8 +1,11 @@
 spec:
   inputs:
     stage:
-      default: .pre
+      default: tag
 ---
+
+stages:
+  - tag
 
 tag-new-version:
   stage: $[[ inputs.stage ]]
