@@ -1,9 +1,21 @@
-create-release:
-  stage: deploy
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
-  script: echo "Creating release $CI_COMMIT_TAG"
+workflow:
+  auto_cancel:
+    on_new_commit: conservative
   rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
-  release:
-    tag_name: $CI_COMMIT_TAG
-    description: "Release $CI_COMMIT_TAG of components in $CI_PROJECT_PATH"
+
+include:
+  - component: $CI_SERVER_FQDN/FL33t/website-templates/tag-new-version@$CI_DEFAULT_BRANCH
+    rules:
+      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  - component: $CI_SERVER_FQDN/FL33t/website-templates/create-release@$CI_DEFAULT_BRANCH
+    inputs:
+      apk-path: $CI_PROJECT_DIR/zaya/build/outputs/apk/debug/zaya-debug.apk
+    rules:
+      - if: $CI_COMMIT_TAG
+
+visible-job-lint-fix:
+  stage: .pre
+  rules: [ when: never ]
+  script: [ echo "This is a visible job (but never run)" ]
