@@ -1,15 +1,3 @@
-workflow:
-  auto_cancel:
-    on_new_commit: conservative
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
-
-include:
-  - component: $CI_SERVER_FQDN/infra/ci-templates/tag-new-version@$CI_DEFAULT_BRANCH
-    rules:
-      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-
 create-release:
   stage: deploy
   image: registry.gitlab.com/gitlab-org/release-cli:latest
