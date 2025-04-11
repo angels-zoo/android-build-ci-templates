@@ -13,7 +13,7 @@ tag-new-version:
     entrypoint: [""]
   stage: $[[ inputs.stage ]]
   script:
-    - git remote add gitlab_https_origin https://oauth2:${GIT_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}
+    - git remote add gitlab_https_origin https://oauth2:${GIT_ACCESS_TOKEN}@${CI_PROJECT_URL#https://} || true
     - RELEASE_VERSION=$(git describe --tags --abbrev=0 | awk -F. '{$1 += 1; print $1}')
     - COMMITS_COUNT=$(git describe --tags | awk -F- '{if ($2) print $2; else print "1"}')
     - COMMIT_HASH=$(git describe --tags | awk -F- '{if ($3) print substr($3, 2); else print "0"}')
