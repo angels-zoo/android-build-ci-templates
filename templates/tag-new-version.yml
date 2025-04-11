@@ -4,9 +4,6 @@ spec:
       default: tag
 ---
 
-stages:
-  - tag
-
 tag-new-version:
   stage: $[[ inputs.stage ]]
   script:
