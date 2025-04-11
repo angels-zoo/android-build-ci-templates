@@ -9,6 +9,7 @@ variables:
 
 tag-new-version:
   image: alpine/git:$ALPINE_GIT_VERSION
+  entrypoint: [""]
   stage: $[[ inputs.stage ]]
   script:
     - git remote add gitlab_https_origin https://oauth2:${GIT_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}
