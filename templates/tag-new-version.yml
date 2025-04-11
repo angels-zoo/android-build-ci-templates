@@ -15,10 +15,10 @@ tag-new-version:
   script:
     - git remote remove gitlab_https_origin || true
     - git remote add gitlab_https_origin https://oauth2:${GIT_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}
-    - RELEASE_VERSION=$(git describe --tags --abbrev=0 | awk -F. '{$1 += 1; print $1}')
+    - MAJOR_VERSION=$(git describe --tags --abbrev=0 | awk -F. '{print $1}')
+    - RELEASE_VERSION=$(git describe --tags --abbrev=0 | awk -F. '{print $2 + 1}')
     - COMMITS_COUNT=$(git describe --tags | awk -F- '{if ($2) print $2; else print "1"}')
-    - COMMIT_HASH=$(git describe --tags | awk -F- '{if ($3) print substr($3, 2); else print "0"}')
-    - NEW_VERSION=$(echo ${RELEASE_VERSION}"."${COMMITS_COUNT}"."${COMMIT_HASH})
+    - NEW_VERSION=$(echo ${MAJOR_VERSION}"."${RELEASE_VERSION}"."${COMMITS_COUNT})
     - echo "New version:" ${NEW_VERSION}
     - git tag ${NEW_VERSION}
     - git push gitlab_https_origin ${NEW_VERSION}
