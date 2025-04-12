@@ -46,7 +46,7 @@ build:
       - $CI_PROJECT_DIR/$[[ inputs.apk-path ]]
       - ./gradleCaches/
   cache:
-    key: $[[ inputs.stage ]]
+    key: buildCache
     paths:
       - ./gradle/wrapper/
       - ./gradleCaches/
