@@ -50,4 +50,6 @@ build:
     paths:
       - ./gradle/wrapper/
       - ./gradleCaches/
-      - ./**/build/
+      - ./zaya/build/
+      - ./shared/build/
+      - ./common/build
