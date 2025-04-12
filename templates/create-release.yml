@@ -22,6 +22,7 @@ create release:
     assets:
       links:
         - name: 'zaya-release-$CI_COMMIT_TAG.apk'
+          description: 'zaya-release-$CI_COMMIT_TAG.apk'
           url: "$CI_PROJECT_URL/zaya/build/outputs/apk/debug/zaya-debug.apk"
           direct_asset_path: '/zaya-release-$CI_COMMIT_TAG.apk'
           link_type: 'package'

@@ -13,7 +13,6 @@ tag-new-version:
     entrypoint: [""]
   stage: $[[ inputs.stage ]]
   script:
-    - git remote remove gitlab_https_origin || true
     - git remote add gitlab_https_origin https://oauth2:${GIT_ACCESS_TOKEN}@${CI_PROJECT_URL#https://}
     - MAJOR_VERSION=$(git describe --tags --abbrev=0 | awk -F. '{print $1}')
     - RELEASE_VERSION=$(git describe --tags --abbrev=0 | awk -F. '{print $2 + 1}')
