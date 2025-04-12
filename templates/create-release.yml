@@ -14,6 +14,9 @@ create release:
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script:
     - echo "Creating new release for version $CI_COMMIT_TAG"
+  artifacts:
+    paths:
+      - $[[ inputs.apk-path ]]
   release:
     tag_name: $CI_COMMIT_TAG
     description: "New release version"
@@ -23,7 +26,7 @@ create release:
       links:
         - name: 'zaya-release-$CI_COMMIT_TAG.apk'
           description: 'zaya-release-$CI_COMMIT_TAG.apk'
-          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/$[[ inputs.apk-path ]]"
+          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/$[[ inputs.apk-path ]]"
           link_type: 'package'
 
 send url to chat:
@@ -35,4 +38,4 @@ send url to chat:
     - |
       curl -X POST -H "Content-Type: application/json" \
       -d '{"chat_id": "-1002428494420", \
-      "text": "Собралась новая версия заи\n\nСсылка на релиз: '"$CI_PROJECT_URL"'/-/releases/permalink/latest"}' "$TELEGRAM_SEND_MESSAGE_URL"
+      "text": "Собралась новая версия заи\n\nСсылка на релиз: '"$CI_PROJECT_URL"'/-/releases/permalink/latest"}' $TELEGRAM_SEND_MESSAGE_URL
