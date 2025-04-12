@@ -6,7 +6,7 @@ spec:
 ---
 
 include: 
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@~latest
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@$CI_DEFAULT_BRANCH
 
 variables:
   ANDROID_COMPILE_SDK: "34"
