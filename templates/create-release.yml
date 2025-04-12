@@ -23,8 +23,7 @@ create release:
       links:
         - name: 'zaya-release-$CI_COMMIT_TAG.apk'
           description: 'zaya-release-$CI_COMMIT_TAG.apk'
-          url: "$CI_PROJECT_URL/zaya/build/outputs/apk/debug/zaya-debug.apk"
-          direct_asset_path: '/zaya-release-$CI_COMMIT_TAG.apk'
+          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/$[[ inputs.apk-path ]]"
           link_type: 'package'
 
 send url to chat:
@@ -34,6 +33,6 @@ send url to chat:
   stage: $[[ inputs.stage ]]
   script:
     - |
-      curl -X POST -H 'Content-Type: application/json' \
-      -d \'{"chat_id": "-1002428494420", \
-      "text": "Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest " }' $TELEGRAM_SEND_MESSAGE_URL
+      curl -X POST -H "Content-Type: application/json" \
+      -d '{"chat_id": "-1002428494420", \
+      "text": "Собралась новая версия заи\n\nСсылка на релиз: '"$CI_PROJECT_URL"'/-/releases/permalink/latest"}' "$TELEGRAM_SEND_MESSAGE_URL"
