@@ -31,8 +31,6 @@ create release:
 
 send url to chat:
   image: alpine/curl:$ALPINE_VERSION
-  needs:
-    - create release
   stage: $[[ inputs.stage ]]
   variables:
     CHAT_ID: "-4799268822"
