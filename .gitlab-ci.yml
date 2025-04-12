@@ -1,5 +1,7 @@
 include:
   - local: '/templates/tag-new-version.yml'
+    inputs:
+      stage: build
 
   - local: '/templates/create-release.yml'
     inputs:
