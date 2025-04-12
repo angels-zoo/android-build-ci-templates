@@ -34,9 +34,11 @@ send url to chat:
   needs:
     - create release
   stage: $[[ inputs.stage ]]
+  variables:
+    CHAT_ID: "-4799268822"
   script:
     - |
       RESPONSE=$(curl -s -X POST -H "Content-Type: application/json" \
-        -d "{\"chat_id\": \"-1002428494420\", \"text\": \"Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\"}" \
-        "$TELEGRAM_SEND_MESSAGE_URL")
+        -d "{\"chat_id\": $CHAT_ID, \"text\": \"Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\"}" \
+        $TELEGRAM_SEND_MESSAGE_URL)
       echo "Telegram API response: $RESPONSE"
