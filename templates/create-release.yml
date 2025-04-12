@@ -36,6 +36,7 @@ send url to chat:
   stage: $[[ inputs.stage ]]
   script:
     - |
-      curl -X POST -H "Content-Type: application/json" \
-      -d '{"chat_id": "-1002428494420", \
-      "text": "Собралась новая версия заи\n\nСсылка на релиз: '"$CI_PROJECT_URL"'/-/releases/permalink/latest"}' $TELEGRAM_SEND_MESSAGE_URL
+      RESPONSE=$(curl -s -X POST -H "Content-Type: application/json" \
+        -d "{\"chat_id\": \"-1002428494420\", \"text\": \"Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\"}" \
+        "$TELEGRAM_SEND_MESSAGE_URL")
+      echo "Telegram API response: $RESPONSE"
