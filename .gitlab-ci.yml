@@ -1,14 +1,6 @@
-create-release:
-  stage: deploy
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
-  script: echo "Creating release $CI_COMMIT_TAG"
-  rules:
-    - if: $CI_COMMIT_TAG
-  release:
-    tag_name: $CI_COMMIT_TAG
-    description: "Release $CI_COMMIT_TAG of components in $CI_PROJECT_PATH"
-
 include:
+  - local: '/templates/tag-new-version.yml'
+
   - local: '/templates/create-release.yml'
     inputs:
       apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
