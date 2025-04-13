@@ -63,3 +63,5 @@ send url to chat:
   script:
     - |
       curl -X POST -H 'Content-Type: application/json' -d '{"chat_id": "-1002428494420", "text": "Собралась новая версия заи\n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw " }' $TELEGRAM_SEND_MESSAGE_URL
+  rules:
+    - when: never
