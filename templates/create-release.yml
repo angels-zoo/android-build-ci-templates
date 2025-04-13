@@ -9,6 +9,11 @@ variables:
   TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${TELEGRAM_API_TOKEN}/sendMessage
   ALPINE_VERSION: 8.11.1
 
+include:
+  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@$CI_DEFAULT_BRANCH
+    inputs:
+      stage: deploy
+
 create release:
   stage: $[[ inputs.stage ]]
   image: registry.gitlab.com/gitlab-org/release-cli:latest
@@ -37,6 +42,6 @@ send url to chat:
   script:
     - |
       RESPONSE=$(curl -s -X POST -H "Content-Type: application/json" \
-        -d "{\"chat_id\": \"-1002428494420\", \"text\": \"Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\"}" \
+        -d "{\"chat_id\": \"-1002428494420\", \"text\": \"Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw"}" \
         $TELEGRAM_SEND_MESSAGE_URL)
       echo "Telegram API response: $RESPONSE"
