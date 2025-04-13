@@ -13,6 +13,7 @@ include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@$CI_DEFAULT_BRANCH
     inputs:
       stage: deploy
+      apk-path: $[[ inputs.stage ]]
 
 create release:
   stage: $[[ inputs.stage ]]
