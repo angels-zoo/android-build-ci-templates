@@ -1,0 +1,28 @@
+spec:
+  inputs:
+    message:
+        default: "Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw"
+    chat_id: 
+        default: -1002428494420
+    token:
+        default: $TELEGRAM_API_TOKEN
+    stage: 
+      default: deploy
+---
+
+variables:
+  TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot$[[ inputs.token ]]/sendMessage
+  ALPINE_VERSION: 8.11.1
+
+
+send url to chat:
+  image: alpine/curl:$ALPINE_VERSION
+  needs:
+    - create release
+  stage: $[[ inputs.stage ]]
+  script:
+    - |
+      RESPONSE=$(curl -s -X POST -H "Content-Type: application/json" \
+        -d "{\"chat_id\": \"$[[ inputs.chat_id ]]\", \"text\": $[[ inputs.message ]]}" \
+        $TELEGRAM_SEND_MESSAGE_URL)
+      echo "Telegram API response: $RESPONSE"
