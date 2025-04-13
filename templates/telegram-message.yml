@@ -4,10 +4,13 @@ spec:
         default: "Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw"
     chat_id: 
         default: -1002428494420
+        type: number
     token:
         default: $TELEGRAM_API_TOKEN
     stage: 
       default: deploy
+    needs:
+      type: array
 ---
 
 variables:
@@ -17,8 +20,7 @@ variables:
 
 send url to chat:
   image: alpine/curl:$ALPINE_VERSION
-  needs:
-    - create release
+  needs: $[[ inputs.needs ]]
   stage: $[[ inputs.stage ]]
   script:
     - |
