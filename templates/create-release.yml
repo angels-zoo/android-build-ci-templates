@@ -9,12 +9,6 @@ variables:
   TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot${TELEGRAM_API_TOKEN}/sendMessage
   ALPINE_VERSION: 8.11.1
 
-include:
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release@$CI_DEFAULT_BRANCH
-    inputs:
-      stage: deploy
-      apk-path: $[[ inputs.stage ]]
-
 create release:
   stage: $[[ inputs.stage ]]
   image: registry.gitlab.com/gitlab-org/release-cli:latest
