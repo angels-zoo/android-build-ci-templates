@@ -27,6 +27,6 @@ send url to chat:
     - |
       message=$(echo "$[[ inputs.message ]]" | jq -Rs .)
       RESPONSE=$(curl -s -X POST -H "Content-Type: application/json" \
-          -d "{\"chat_id\": \"$[[ inputs.chat_id ]]\", \"text\": ${message}}" \
+          -d "{\"chat_id\": \"$[[ inputs.chat_id ]]\", \"text\": \"$[[ inputs.message ]]\"}" \
         $TELEGRAM_SEND_MESSAGE_URL)
       echo "Telegram API response: $RESPONSE"
