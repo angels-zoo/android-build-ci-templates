@@ -9,9 +9,6 @@ spec:
         default: $TELEGRAM_API_TOKEN
     stage: 
       default: notify
-    needs:
-      type: array
-      default: []
 ---
 
 variables:
@@ -21,7 +18,6 @@ variables:
 
 send url to chat:
   image: alpine/curl:$ALPINE_VERSION
-  needs: $[[ inputs.needs ]]
   stage: $[[ inputs.stage ]]
   script:
     - |
