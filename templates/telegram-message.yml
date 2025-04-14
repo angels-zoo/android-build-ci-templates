@@ -8,9 +8,10 @@ spec:
     token:
         default: $TELEGRAM_API_TOKEN
     stage: 
-      default: deploy
+      default: notify
     needs:
       type: array
+      default: []
 ---
 
 variables:
