@@ -14,6 +14,8 @@ sign apk:
   stage: $[[ inputs.stage ]]
   tags:
     - builderka
+  variables:
+    SIGNED_APK_FILENAME: $(echo $[[ inputs.apk-path ]] | awk -F "-unsigned.apk" '{print $1 "-signed.apk"}')
   before_script:
     - apt-get --quiet update --yes && apt-get --quiet install --yes wget unzip
     - export ANDROID_HOME="${PWD}/android-sdk-root"
@@ -31,6 +33,9 @@ sign apk:
   script:
     - apksigner sign --ks $ANDROID_KEY_STOREFILE --key-pas $ANDROID_KEYSTORE_PASSWORD \
       --in $[[ inputs.apk-path ]] \
-      --out $(echo $[[ inputs.apk-path ]] | awk -F "-unsigned.apk" '{print $1 "-signed.apk"}')
+      --out $SIGNED_APK_FILENAME
   after_script:
     - rm -rf $ANDROID_KEY_STOREFILE
+  artifacts:
+    paths:
+      - $SIGNED_APK_FILENAME

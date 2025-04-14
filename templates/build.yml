@@ -40,7 +40,6 @@ build:
     - sdkmanager "platform-tools"
     - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
     - chmod +x ./gradlew
-    - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
   script:
     - $CI_PROJECT_DIR/gradlew --no-daemon --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]] --build-cache --configuration-cache -Dorg.gradle.jvmargs=-Xmx1024M -Dkotlin.daemon.jvm.options="-Xmx1024M"
   artifacts:
