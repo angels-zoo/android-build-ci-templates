@@ -29,13 +29,15 @@ sign apk:
     - sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}"
     - sdkmanager "platform-tools"
     - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
-    - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
+    - echo $ANDROID_KEYSTORE_FILE | base64 -d > zapovednik.keystore
   script:
-    - apksigner sign --ks $ANDROID_KEY_STOREFILE --key-pas $ANDROID_KEYSTORE_PASSWORD \
-      --in $[[ inputs.apk-path ]] \
-      --out $SIGNED_APK_FILENAME
+    - ./gradlew assembleRelease
+      -Pandroid.injected.signing.store.file=$(PWD)/zapovednik.keystore
+      -Pandroid.injected.signing.store.password=$ANDROID_KEYSTORE_PASSWORD
+      -Pandroid.injected.signing.key.alias=$ANDROID_KEYSTORE_ALIAS
+      -Pandroid.injected.signing.key.password=$ANDROID_KEYSTORE_PASSWORD
   after_script:
-    - rm -rf $ANDROID_KEY_STOREFILE
+    - rm -rf zapovednik.keystore
   artifacts:
     paths:
       - $SIGNED_APK_FILENAME
