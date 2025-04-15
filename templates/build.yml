@@ -24,8 +24,6 @@ build:
   stage: $[[ inputs.stage ]]
   tags: 
     - builderka
-  variables:
-    SECURE_FILES_DOWNLOAD_PATH: 'zaya/$ANDROID_KEY_STOREFILE'
   before_script:
     - apt-get --quiet update --yes && apt-get --quiet install --yes wget unzip
     - export ANDROID_HOME="${PWD}/android-sdk-root"
