@@ -20,7 +20,7 @@ variables:
   ANDROID_SDK_TOOLS: "11076708"
 
 build:
-  image: eclipse-temurin:17-jdk-jammy
+  image: gitlab.sangel.ru:5005/androiders/android-build-ci-templates:latest
   stage: $[[ inputs.stage ]]
   tags: 
     - builderka
