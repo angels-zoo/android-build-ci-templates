@@ -7,10 +7,3 @@ create-release:
   release:
     tag_name: $CI_COMMIT_TAG
     description: "Release $CI_COMMIT_TAG of components in $CI_PROJECT_PATH"
-
-include:
-  - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/build@$CI_DEFAULT_BRANCH
-    inputs:
-      gradle-script: assembleDebug --stacktrace
-      apk-path: zaya/build/outputs/apk/debug/zaya-debug.apk
-      stage: build
