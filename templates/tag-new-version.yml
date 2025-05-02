@@ -5,6 +5,7 @@ spec:
 ---
 
 variables:
+  GIT_STRATEGY: clone
   ALPINE_GIT_VERSION: 2.47.2
 
 tag-new-version:
