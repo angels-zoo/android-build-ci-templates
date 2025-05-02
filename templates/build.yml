@@ -20,23 +20,11 @@ variables:
   ANDROID_SDK_TOOLS: "11076708"
 
 build:
-  image: eclipse-temurin:17-jdk-jammy
+  image: $REGISTRY_URL/androiders/android-build-ci-templates/build:latest
   stage: $[[ inputs.stage ]]
   tags: 
     - builderka
   before_script:
-    - apt-get --quiet update --yes && apt-get --quiet install --yes wget unzip
-    - export ANDROID_HOME="${PWD}/android-sdk-root"
-    - install -d $ANDROID_HOME
-    - wget --no-verbose --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
-    - unzip -q -d "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/cmdline-tools.zip"
-    - mv -T "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/tools"
-    - export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/cmdline-tools/tools/bin
-    - sdkmanager --version
-    - yes | sdkmanager --licenses > /dev/null || true
-    - sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}"
-    - sdkmanager "platform-tools"
-    - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
     - chmod +x ./gradlew
   script:
     - $CI_PROJECT_DIR/gradlew --no-daemon --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]] --build-cache --configuration-cache -Dorg.gradle.jvmargs=-Xmx1024M -Dkotlin.daemon.jvm.options="-Xmx1024M"
