@@ -20,11 +20,7 @@ variables:
   ANDROID_SDK_TOOLS: "11076708"
 
 build:
-  image:
-    name: $REGISTRY_URL/androiders/android-build-ci-templates/build:latest
-    auth:
-      username: $CI_REGISTRY_USER
-      password: $CI_JOB_TOKEN
+  image: $REGISTRY_URL/androiders/android-build-ci-templates/build:latest
   stage: $[[ inputs.stage ]]
   tags: 
     - builderka
