@@ -1,0 +1,10 @@
+- name: Docker compose down
+  community.docker.docker_compose_v2:
+    project_src: "{{ monitoring_dir }}/docker-compose.yml"
+    state: absent
+
+- name: Docker compose up
+  community.docker.docker_compose_v2:
+    project_src: "{{ monitoring_dir }}/docker-compose.yml"
+    state: present
+    build: always

@@ -1,0 +1,44 @@
+- name: Make Docker-compose.yml from template
+  ansible.builtin.template:
+    src: Docker-compose.yml.j2
+    dest: "{{ monitoring_dir }}/Docker-compose.yml"
+    mode: '0644'
+  notify:
+    - Docker compose down
+    - Docker compose up
+
+- name: Make prometheus.yml from template
+  ansible.builtin.template:
+    src: prometheus.yml.j2
+    dest: "{{ monitoring_dir }}/prometheus.yml"
+    mode: '0644'
+  notify:
+    - Docker compose down
+    - Docker compose up
+
+- name: Make loki.yml from template
+  ansible.builtin.template:
+    src: loki.yml.j2
+    dest: "{{ monitoring_dir }}/loki.yml"
+    mode: '0644'
+  notify:
+    - Docker compose down
+    - Docker compose up
+
+- name: Make datasources.yml from template
+  ansible.builtin.template:
+    src: datasources.yml.j2
+    dest: "{{ monitoring_dir }}/datasources.yml"
+    mode: '0644'
+  notify:
+    - Docker compose down
+    - Docker compose up
+
+- name: Make grafana.ini from template
+  ansible.builtin.template:
+    src: grafana.ini.j2
+    dest: "{{ monitoring_dir }}/grafana.ini"
+    mode: '0644'
+  notify:
+    - Docker compose down
+    - Docker compose up

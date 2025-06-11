@@ -1,0 +1,16 @@
+- name: Install nodes
+  hosts: nodes
+  become: true
+  vars_files:
+    - inventory/group_vars/secrets.yml
+  roles:
+    - node_exporter
+    - alloy
+
+- name: Install monitor
+  hosts: monitor
+  become: true
+  vars_files:
+    - inventory/group_vars/secrets.yml
+  roles:
+    - monitor_server
