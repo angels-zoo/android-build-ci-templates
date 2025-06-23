@@ -12,5 +12,6 @@
   become: true
   vars_files:
     - inventory/group_vars/secrets.yml
+    - roles/monitor_server/vars/secrets.yml
   roles:
     - monitor_server

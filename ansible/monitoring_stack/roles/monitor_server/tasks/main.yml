@@ -1,7 +1,7 @@
-- name: Make Docker-compose.yml from template
+- name: Make docker-compose.yml from template
   ansible.builtin.template:
-    src: Docker-compose.yml.j2
-    dest: "{{ monitoring_dir }}/Docker-compose.yml"
+    src: docker-compose.yml.j2
+    dest: "{{ monitoring_dir }}/docker-compose.yml"
     mode: '0644'
   notify:
     - Docker compose down
@@ -34,10 +34,10 @@
     - Docker compose down
     - Docker compose up
 
-- name: Make grafana.ini from template
+- name: Make gitlab-ci-pipelines-exporter.yml from template
   ansible.builtin.template:
-    src: grafana.ini.j2
-    dest: "{{ monitoring_dir }}/grafana.ini"
+    src: gitlab-ci-pipelines-exporter.yml.j2
+    dest: "{{ monitoring_dir }}/gitlab-ci-pipelines-exporter.yml"
     mode: '0644'
   notify:
     - Docker compose down

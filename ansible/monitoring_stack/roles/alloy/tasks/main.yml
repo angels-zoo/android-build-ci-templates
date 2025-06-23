@@ -34,7 +34,7 @@
       After=network.target
 
       [Service]
-      ExecStart=/usr/local/bin/alloy run /etc/alloy/config.alloy
+      ExecStart=/usr/local/bin/alloy-linux-amd64 run /etc/alloy/config.alloy
       Restart=on-failure
 
       [Install]

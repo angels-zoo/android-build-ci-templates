@@ -1,7 +1,7 @@
 monitoring_dir: "/opt/monitoring_stack"
 
 prometheus_image: "prom/prometheus:v3.4.1"
-loki_image: "grafana/loki:v3.5.1"
+loki_image: "grafana/loki:3.5.1"
 grafana_image: "grafana/grafana:12.0.1"
 
 prometheus_scrape_interval: "15s"

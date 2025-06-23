@@ -10,13 +10,14 @@
     src: "/tmp/node_exporter.tar.gz"
     dest: /usr/local/bin/
     remote_src: true
-    creates: "/usr/local/bin/node-exporter-{{ node_exporter_version }}.linux-amd64/node_exporter"
+    creates: "/usr/local/bin/node_exporter-{{ node_exporter_version }}.linux-amd64/node_exporter"
 
 - name: Copy binary file node_exporter
   ansible.builtin.copy:
-    src: "/usr/local/bin/node-exporter-{{ node_exporter_version }}.linux-amd64/node_exporter"
+    src: "/usr/local/bin/node_exporter-{{ node_exporter_version }}.linux-amd64/node_exporter"
     dest: /usr/local/bin/node_exporter
     mode: '0755'
+    remote_src: true
 
 - name: Make systemd unit for node_exporter from template
   ansible.builtin.template:
@@ -28,6 +29,6 @@
 
 - name: Launch and enable node_exporter
   ansible.builtin.systemd:
-    name: node_exporter
+    name: node_exporter.service
     state: started
     enabled: true

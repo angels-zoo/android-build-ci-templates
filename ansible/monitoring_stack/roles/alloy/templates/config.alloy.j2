@@ -26,6 +26,6 @@ loki.process "process_logs" {
 
 loki.write "local_loki" {
   endpoint {
-    url = "http://{{ hostvars[groups['monitor'][0]].private_ip }}:{{ loki_port }}/loki/api/v1/push"
+    url = "http://{{ hostvars['monitor'].private_ip }}:{{ loki_port }}/loki/api/v1/push"
   }
 }
