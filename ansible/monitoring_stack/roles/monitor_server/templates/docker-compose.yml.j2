@@ -47,6 +47,8 @@ services:
       - type: bind
         source: ./gitlab-ci-pipelines-exporter.yml
         target: /etc/gitlab-ci-pipelines-exporter.yml
+    networks:
+      - "{{ monitoring_network }}"
 
 volumes:
   prometheus-storage:
