@@ -1,0 +1,5 @@
+.venv
+.vscode
+.ansible
+ansible/monitoring_stack/vault
+ansible/monitoring_stack/ansible.cfg

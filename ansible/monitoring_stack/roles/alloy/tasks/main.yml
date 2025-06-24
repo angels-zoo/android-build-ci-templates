@@ -1,0 +1,49 @@
+- name: Install Alloy
+  ansible.builtin.get_url:
+    url: https://github.com/grafana/alloy/releases/download/v{{ alloy_version }}/alloy-linux-amd64.zip
+    dest: "/tmp/alloy.zip"
+    mode: '0644'
+  register: download_node
+
+- name: Unarchive Alloy
+  ansible.builtin.unarchive:
+    src: "/tmp/alloy.zip"
+    dest: /usr/local/bin/
+    remote_src: true
+    creates: "/usr/local/bin/alloy"
+
+- name: Make directory for alloy config
+  ansible.builtin.file:
+    path: /etc/alloy
+    state: directory
+    mode: '0755'
+
+- name: Make config.alloy from template
+  ansible.builtin.template:
+    src: config.alloy.j2
+    dest: /etc/alloy/config.alloy
+    mode: '0644'
+
+- name: Make systemd unit for Alloy
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/alloy.service
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=Grafana Alloy
+      After=network.target
+
+      [Service]
+      ExecStart=/usr/local/bin/alloy-linux-amd64 run /etc/alloy/config.alloy
+      Restart=on-failure
+
+      [Install]
+      WantedBy=multi-user.target
+  notify:
+    - Reload systemd
+
+- name: Launch and enable Alloy
+  ansible.builtin.systemd:
+    name: alloy
+    state: started
+    enabled: true
