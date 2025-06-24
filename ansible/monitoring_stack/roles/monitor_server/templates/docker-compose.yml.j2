@@ -1,0 +1,59 @@
+services:
+  prometheus:
+    image: "{{ prometheus_image }}"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-storage:/prometheus
+    ports:
+      - "{{ hostvars['monitor'].private_ip}}:{{ prometheus_port }}:9090"
+    networks:
+      - "{{ monitoring_network }}"
+    links:
+      - gitlab-ci-pipelines-exporter
+
+  loki:
+    image: "{{ loki_image }}"
+    volumes:
+      - ./loki.yml:/etc/loki/local-config.yaml:ro
+      - loki-storage:/loki
+    ports:
+      - "{{ hostvars['monitor'].private_ip}}:{{ loki_port }}:3100"
+    networks:
+      - "{{ monitoring_network }}"
+
+  grafana:
+    image: "{{ grafana_image }}"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD={{ grafana_admin_password }}
+      - GF_AUTH_ANONYMUS_ENABLED=false
+    volumes:
+      - ./grafana.ini:/etc/grafana/grafana.ini:ro
+      - grafana-storage:/var/lib/grafana
+    ports:
+      - "127.0.0.1:{{grafana_port }}:3000"
+    networks:
+      - "{{ monitoring_network }}"
+
+  gitlab-ci-pipelines-exporter:
+    image: quay.io/mvisonneau/gitlab-ci-pipelines-exporter:v0.5.10
+    ports:
+      - "127.0.0.1:{{ gitlab_exporter_port }}:8080"
+    environment:
+      GCPE_GITLAB_TOKEN: {{ GCPE_GITLAB_TOKEN }}
+      GCPE_CONFIG: /etc/gitlab-ci-pipelines-exporter.yml
+      GCPE_INTERNAL_MONITORING_LISTENER_ADDRESS: tcp://127.0.0.1:8082
+    volumes:
+      - type: bind
+        source: ./gitlab-ci-pipelines-exporter.yml
+        target: /etc/gitlab-ci-pipelines-exporter.yml
+
+volumes:
+  prometheus-storage:
+  loki-storage:
+  grafana-storage:
+
+networks:
+  "{{ monitoring_network }}":
+    driver:
+      bridge
