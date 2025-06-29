@@ -35,8 +35,6 @@ build:
   cache:
     key: buildCache
     paths:
+      - .*/build/
       - ./gradle/wrapper/
       - ./gradleCaches/
-      - ./zaya/build/
-      - ./shared/build/
-      - ./common/build
