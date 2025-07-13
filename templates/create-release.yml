@@ -1,7 +1,8 @@
 spec:
   inputs:
-    apk-path:
-    stage: 
+    zaya-apk-path:
+    wolfpack-apk-path:
+    stage:
       default: deploy
 ---
 
@@ -12,7 +13,8 @@ create release:
     - echo "Creating new release for version $CI_COMMIT_TAG"
   artifacts:
     paths:
-      - $[[ inputs.apk-path ]]
+      - $[[ inputs.zaya-apk-path ]]
+      - $[[ inputs.wolfpack-apk-path ]]
   release:
     tag_name: $CI_COMMIT_TAG
     description: "New release version"
@@ -22,5 +24,9 @@ create release:
       links:
         - name: 'zaya-release-$CI_COMMIT_TAG.apk'
           description: 'zaya-release-$CI_COMMIT_TAG.apk'
-          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/$[[ inputs.apk-path ]]"
+          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/$[[ inputs.zaya-apk-path ]]"
+          link_type: 'package'
+        - name: 'wolfpack-release-$CI_COMMIT_TAG.apk'
+          description: 'wolfpack-release-$CI_COMMIT_TAG.apk'
+          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/$[[ inputs.wolfpack-apk-path ]]"
           link_type: 'package'
