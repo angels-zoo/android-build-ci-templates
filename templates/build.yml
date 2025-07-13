@@ -1,23 +1,13 @@
 spec:
   inputs:
     gradle-script:
-    apk-path:
+    zaya-apk-path:
+    wolfpack-apk-path:
     stage:
 ---
 
 include: 
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@$CI_DEFAULT_BRANCH
-
-variables:
-  ANDROID_COMPILE_SDK: "34"
-  ANDROID_BUILD_TOOLS: "34.0.0"
-
-  # It's what version of the command line tools we're going to download from the official site.
-  # Official Site-> https://developer.android.com/studio/index.html
-  # There, look down below at the cli tools only, sdk tools package is of format:
-  #        commandlinetools-os_type-ANDROID_SDK_TOOLS_latest.zip
-  # when the script was last modified for latest compileSdkVersion, it was which is written down below
-  ANDROID_SDK_TOOLS: "11076708"
 
 build:
   image: $REGISTRY_URL/androiders/android-build-ci-templates/build:latest
@@ -30,13 +20,12 @@ build:
     - $CI_PROJECT_DIR/gradlew --no-daemon --project-cache-dir $CI_PROJECT_DIR/gradleCaches/ $[[ inputs.gradle-script ]] --build-cache --configuration-cache -Dorg.gradle.jvmargs=-Xmx1024M -Dkotlin.daemon.jvm.options="-Xmx1024M"
   artifacts:
     paths:
-      - $CI_PROJECT_DIR/$[[ inputs.apk-path ]]
+      - $CI_PROJECT_DIR/$[[ inputs.zaya-apk-path ]]
+      - $CI_PROJECT_DIR/$[[ inputs.wolfpack-apk-path ]]
       - ./gradleCaches/
   cache:
     key: buildCache
     paths:
       - ./gradle/wrapper/
       - ./gradleCaches/
-      - ./zaya/build/
-      - ./shared/build/
-      - ./common/build
+      - ".*/build/"

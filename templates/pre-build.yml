@@ -1,20 +1,26 @@
 put google services:
   before_script:
     - touch $CI_PROJECT_DIR/zaya/google-services.json
+    - touch $CI_PROJECT_DIR/wolfpack/google-services.json
   stage: .pre
   script:
-    - echo $GOOGLE_SERVICES_JSON | base64 -di > $CI_PROJECT_DIR/zaya/google-services.json
+    - echo $ZAYA_GOOGLE_SERVICES_JSON | base64 -di > $CI_PROJECT_DIR/zaya/google-services.json
+    - echo $WOLFPACK_GOOGLE_SERVICES_JSON | base64 -di > $CI_PROJECT_DIR/wolfpack/google-services.json
   artifacts:
     paths:
       - $CI_PROJECT_DIR/zaya/google-services.json
+      - $CI_PROJECT_DIR/wolfpack/google-services.json
 
 decode keystore:
   before_script:
     - mkdir $CI_PROJECT_DIR/zaya/keystore
+    - mkdir $CI_PROJECT_DIR/wolfpack/keystore
   stage: .pre
   script:
     - echo $ENCODED_STRING | base64 -di > $CI_PROJECT_DIR/zaya/keystore/sangel_key.jks
+    - echo $ENCODED_STRING | base64 -di > $CI_PROJECT_DIR/wolfpack/keystore/sangel_key.jks
   artifacts:
     paths:
       - $CI_PROJECT_DIR/zaya/keystore/sangel_key.jks
+      - $CI_PROJECT_DIR/wolfpack/keystore/sangel_key.jks
     access: none

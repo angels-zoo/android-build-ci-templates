@@ -1,13 +1,13 @@
 spec:
   inputs:
     message:
-        default: "Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/o28zQZ909jAqGw"
+        default: "Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/ls2bA9-pUtzKog"
     chat_id: 
         default: -1002428494420
         type: number
     token:
         default: $TELEGRAM_API_TOKEN
-    stage: 
+    stage:
       default: notify
 ---
 
