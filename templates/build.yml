@@ -15,6 +15,7 @@ build:
   tags: 
     - builderka
   before_script:
+    - export IS_CI="true"
     - chmod +x ./gradlew
   script:
     - $CI_PROJECT_DIR/gradlew $[[ inputs.gradle-script ]]
