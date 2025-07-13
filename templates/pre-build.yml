@@ -14,7 +14,7 @@ put google services:
 decode keystore:
   stage: .pre
   script:
-    - echo $ENCODED_STRING | base64 -di > $CI_PROJECT_DIR/keystore.jks
+    - echo $ANDROID_KEYSTORE_FILE | base64 -di > $CI_PROJECT_DIR/keystore.jks
   artifacts:
     paths:
       - $CI_PROJECT_DIR/keystore.jks
