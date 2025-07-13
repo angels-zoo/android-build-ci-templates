@@ -1,12 +1,14 @@
 spec:
   inputs:
-    apk-path:
-    stage: 
+    zaya-apk-path:
+    wolfpack-apk-path:
+    stage:
       default: deploy
 ---
 
 variables:
-  GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fzaya%2Fzaya-release.apk&overwrite=true
+  ZAYA_GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fsangel%2Fzaya%2Fzaya-release.apk&overwrite=true
+  WOLFPACK_GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fsangel%2Fwolfpack%2Fwolfpack-release.apk&overwrite=true
   PYTHON_VERSION: 3.9-alpine
   ALPINE_VERSION: 8.11.1
 
@@ -18,7 +20,8 @@ get upload json:
   image: alpine/curl:$ALPINE_VERSION
   script:
     - |
-      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL) >> $CI_PROJECT_DIR/upload.env
+      echo zaya_json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $ZAYA_GET_UPLOAD_JSON_URL) >> $CI_PROJECT_DIR/upload.env
+      echo wolfpack_json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $WOLFPACK_GET_UPLOAD_JSON_URL) >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv: upload.env
@@ -29,7 +32,8 @@ get upload url:
     - get upload json
   image: python:$PYTHON_VERSION
   script:
-    - echo $json | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $zaya_json | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $wolfpack_json | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv: upload.env
@@ -40,7 +44,8 @@ get upload method:
     - get upload json
   image: python:$PYTHON_VERSION
   script:
-    - echo $json | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $zaya_json | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $wolfpack_json | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
   artifacts:
     reports:
       dotenv: upload.env
@@ -52,4 +57,5 @@ upload apk:
     - get upload method
     - get upload url
   script:
-    - curl -X $method -T $[[ inputs.apk-path ]] $url
+    - curl -X $method -T $[[ inputs.zaya-apk-path ]] $url
+    - curl -X $method -T $[[ inputs.wolfpack-apk-path ]] $url
