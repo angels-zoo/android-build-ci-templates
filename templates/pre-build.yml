@@ -10,6 +10,7 @@ put google services:
     paths:
       - $CI_PROJECT_DIR/zaya/google-services.json
       - $CI_PROJECT_DIR/wolfpack/google-services.json
+    access: none
 
 decode keystore:
   stage: .pre
