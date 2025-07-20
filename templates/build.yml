@@ -24,4 +24,4 @@ build:
       - $CI_PROJECT_DIR/$[[ inputs.zaya-apk-path ]]
       - $CI_PROJECT_DIR/$[[ inputs.wolfpack-apk-path ]]
     reports:
-      junit: "**/build/test-results/test/**/*.xml"
+      junit: "*/build/test-results/test/**/*.xml"
