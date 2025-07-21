@@ -7,7 +7,7 @@ spec:
   stage: $[[ inputs.stage ]]
   trigger:
     include:
-      - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release-jobs@CI_DEFAULT_BRANCH
+      - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release-jobs@$CI_DEFAULT_BRANCH
     strategy: depend
     forward:
       pipeline_variables: true
