@@ -1,7 +1,4 @@
 put google services:
-  before_script:
-    - touch $CI_PROJECT_DIR/zaya/google-services.json
-    - touch $CI_PROJECT_DIR/wolfpack/google-services.json
   stage: .pre
   script:
     - echo $ZAYA_GOOGLE_SERVICES_JSON | base64 -di > $CI_PROJECT_DIR/zaya/google-services.json
