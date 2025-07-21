@@ -37,7 +37,10 @@ get upload method:
 
 upload apk:
   stage: upload
+  needs:
+    - pipeline: $PARENT_PIPELINE_ID
+      job: build
   script:
+    - find / -name "*.apk" 2>/dev/null
     - |
-      echo curl --header "JOB-TOKEN: $CI_JOB_TOKEN" "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/$BUILD_JOB_ID/artifacts/$APK_PATH" | \
-      curl -X $method -T - $url
+      curl -X $method -T $APK_PATH $url

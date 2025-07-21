@@ -12,6 +12,8 @@ spec:
     forward:
       pipeline_variables: true
       yaml_variables: true
+    variables:
+      PARENT_PIPELINE_ID: $CI_PIPELINE_ID
 
 upload zaya debug:
   <<: *upload-release
