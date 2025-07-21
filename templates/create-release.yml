@@ -8,9 +8,6 @@ create release:
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script:
     - echo "Creating new release for version $CI_COMMIT_TAG"
-  artifacts:
-    paths:
-      - $CI_PROJECT_DIR/**/*.apk
   release:
     tag_name: $CI_COMMIT_TAG
     name: "Release $CI_COMMIT_TAG"
@@ -20,17 +17,17 @@ create release:
       links:
         - name: "zaya-release.apk"
           description: "zaya-release.apk"
-          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/zaya-release.apk"
+          url: "$CI_PROJECT_URL/-/jobs/$BUILD_JOB_ID/artifacts/zaya/build/outputs/apk/release/zaya-release.apk"
           link_type: "package"
         - name: "zaya-debug.apk"
           description: "zaya-debug.apk"
-          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/zaya-debug.apk"
+          url: "$CI_PROJECT_URL/-/jobs/$BUILD_JOB_ID/artifacts/zaya/build/outputs/apk/debug/zaya-debug.apk"
           link_type: "package"
         - name: "wolfpack-release.apk"
           description: "wolfpack-release.apk"
-          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/wolfpack-release.apk"
+          url: "$CI_PROJECT_URL/-/jobs/$BUILD_JOB_ID/artifacts/wolfpack/build/outputs/apk/release/wolfpack-release.apk"
           link_type: "package"
         - name: "wolfpack-debug.apk"
           description: "wolfpack-debug.apk"
-          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/wolfpack-debug.apk"
+          url: "$CI_PROJECT_URL/-/jobs/$BUILD_JOB_ID/artifacts/wolfpack/build/outputs/apk/debug/wolfpack-debug.apk"
           link_type: "package"
