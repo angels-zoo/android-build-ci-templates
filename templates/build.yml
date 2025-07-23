@@ -1,8 +1,6 @@
 spec:
   inputs:
     gradle-script:
-    zaya-apk-path:
-    wolfpack-apk-path:
     stage:
 ---
 
@@ -21,7 +19,8 @@ build:
     - $CI_PROJECT_DIR/gradlew $[[ inputs.gradle-script ]]
   artifacts:
     paths:
-      - $CI_PROJECT_DIR/$[[ inputs.zaya-apk-path ]]
-      - $CI_PROJECT_DIR/$[[ inputs.wolfpack-apk-path ]]
+      - $CI_PROJECT_DIR/**/*.apk
     reports:
       junit: "**/build/test-results/**/*.xml"
+  variables:
+    BUILD_JOB_ID: $CI_JOB_ID
