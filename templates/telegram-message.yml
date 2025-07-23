@@ -1,7 +1,7 @@
 spec:
   inputs:
     message:
-        default: "Собралась новая версия заи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/ls2bA9-pUtzKog"
+        default: "Собралась новая версия заи & стаи\n\nСсылка на релиз: $CI_PROJECT_URL/-/releases/permalink/latest\ \n\nСсылка на диск: https://disk.yandex.ru/d/ls2bA9-pUtzKog"
     chat_id: 
         default: -1002428494420
         type: number
@@ -17,6 +17,7 @@ variables:
 
 
 send url to chat:
+  dependencies: []
   image: alpine/curl:$ALPINE_VERSION
   stage: $[[ inputs.stage ]]
   script:
