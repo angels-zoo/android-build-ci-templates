@@ -3,38 +3,40 @@ spec:
     stage:
       default: deploy
 ---
-.upload-release: &upload-release
-  stage: $[[ inputs.stage ]]
-  trigger:
-    include:
-      - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/upload-release-jobs@$CI_DEFAULT_BRANCH
-    strategy: depend
-    forward:
-      pipeline_variables: true
-      yaml_variables: true
-  variables:
-    PARENT_PIPELINE_ID: $CI_PIPELINE_ID
+variables:
+  PYTHON_VERSION: 3.9-alpine
+
+.upload-apk:
+  image: python:$PYTHON_VERSION
+  stage: extract-json
+  script:
+    - |
+      echo json=$(curl -X GET --header "Accept: application/json" --header "Authorization: OAuth $YNDX_DISK_API_KEY" $GET_UPLOAD_JSON_URL) >> $CI_PROJECT_DIR/upload.env
+    - echo $json | python3 -c "import sys, json; print('url=' + json.load(sys.stdin)['href'])" >> $CI_PROJECT_DIR/upload.env
+    - echo $json | python3 -c "import sys, json; print('method=' + json.load(sys.stdin)['method'])" >> $CI_PROJECT_DIR/upload.env
+    - curl -X $method -T $APK_PATH $url
+
 
 upload zaya debug:
-  <<: *upload-release
+  <<: *upload-apk
   variables:
     APK_PATH: zaya/build/outputs/apk/debug/zaya-debug.apk
     GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fsangel%2Fzaya%2Fdebug%2Fzaya-debug.apk&overwrite=true
 
 upload zaya release:
-  <<: *upload-release
+  <<: *upload-apk
   variables:
     APK_PATH: zaya/build/outputs/apk/release/zaya-release.apk
     GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fsangel%2Fzaya%2Frelease%2Fzaya-release.apk&overwrite=true
 
 upload wolfpack debug:
-  <<: *upload-release
+  <<: *upload-apk
   variables:
     APK_PATH: wolfpack/build/outputs/apk/debug/wolfpack-debug.apk
     GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fsangel%2Fwolfpack%2Fdebug%2Fwolfpack-debug.apk&overwrite=true
 
 upload wolfpack release:
-  <<: *upload-release
+  <<: *upload-apk
   variables:
     APK_PATH: wolfpack/build/outputs/apk/release/wolfpack-release.apk
     GET_UPLOAD_JSON_URL: https://cloud-api.yandex.net/v1/disk/resources/upload?path=%2Fsangel%2Fwolfpack%2Frelease%2Fwolfpack-release.apk&overwrite=true
