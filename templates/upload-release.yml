@@ -6,7 +6,7 @@ spec:
 variables:
   PYTHON_VERSION: 3.9-alpine
 
-.upload-apk:
+.upload-apk: &upload-apk
   image: python:$PYTHON_VERSION
   stage: extract-json
   script:
