@@ -22,5 +22,3 @@ build:
       - $CI_PROJECT_DIR/**/*.apk
     reports:
       junit: "**/build/test-results/**/*.xml"
-  variables:
-    BUILD_JOB_ID: $CI_JOB_ID
