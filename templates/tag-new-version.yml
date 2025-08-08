@@ -6,11 +6,10 @@ spec:
 
 variables:
   GIT_STRATEGY: clone
-  ALPINE_GIT_VERSION: 2.47.2
 
 tag-new-version:
   image:
-    name: alpine/git:$ALPINE_GIT_VERSION
+    name: $REGISTRY_URL/androiders/android-build-ci-templates/alpine-git:1
     entrypoint: [""]
   stage: $[[ inputs.stage ]]
   script:

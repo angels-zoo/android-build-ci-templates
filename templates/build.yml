@@ -8,7 +8,7 @@ include:
   - component: $CI_SERVER_FQDN/androiders/android-build-ci-templates/pre-build@$CI_DEFAULT_BRANCH
 
 build:
-  image: $REGISTRY_URL/androiders/android-build-ci-templates/build:latest
+  image: $REGISTRY_URL/androiders/android-build-ci-templates/build:2
   stage: $[[ inputs.stage ]]
   tags: 
     - builderka

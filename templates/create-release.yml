@@ -5,7 +5,7 @@ spec:
 ---
 create release:
   stage: $[[ inputs.stage ]]
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  image: $REGISTRY_URL/androiders/android-build-ci-templates/release-cli:1
   script:
     - echo "Creating new release for version $CI_COMMIT_TAG"
   allow_failure: true

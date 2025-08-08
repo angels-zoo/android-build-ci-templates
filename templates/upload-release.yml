@@ -5,6 +5,7 @@ spec:
 ---
 
 .upload-apk: &upload-apk
+  image: $REGISTRY_URL/androiders/android-build-ci-templates/curl-jq:1
   stage: $[[ inputs.stage ]]
   script:
     - |

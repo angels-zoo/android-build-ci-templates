@@ -13,12 +13,11 @@ spec:
 
 variables:
   TELEGRAM_SEND_MESSAGE_URL: https://api.telegram.org/bot$[[ inputs.token ]]/sendMessage
-  ALPINE_VERSION: 8.11.1
 
 
 send url to chat:
   dependencies: []
-  image: alpine/curl:$ALPINE_VERSION
+  image: $REGISTRY_URL/androiders/android-build-ci-templates/alpine-curl:1
   stage: $[[ inputs.stage ]]
   script:
     - |
